@@ -72,6 +72,7 @@ test('installation and domain declaration interfaces reflect runtime hasUpdate, 
   const indexDts = readPkg('src/index.d.ts');
   const instanceBody = extractInterfaceBody(indexDts, 'AssistantInstance');
   assert.match(instanceBody, /\bapplyUpdate\(\):\s*Promise<AssistantUpdateResult>/, 'AssistantInstance declares applyUpdate()');
+  assert.match(instanceBody, /\bclearDiagnostics\(\):\s*AssistantState/, 'AssistantInstance declares clearDiagnostics()');
 
   const installDts = readPkg('src/installation/index.d.ts');
   const pwaBody = extractInterfaceBody(installDts, 'PwaRuntimeLike');
