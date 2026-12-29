@@ -5,13 +5,11 @@ multi-domain resolution, data-only configuration validation with Last-Known-Good
 fallback, explicit on-demand DNS diagnostics and PWA installation integration,
 plus an optional launcher renderer that does not require React.
 
-> **Package status:** SDK `0.5.0` is prepared in this repository and **not yet
-> published**. npm serves `0.4.1` as `latest` (published 2026-11-23;
-> registry verified 2026-11-24). `0.5.0` adds the dependency-free ElectricBorder WebGL2
-> launcher renderer and state-binding helper, alongside the additive `0.4.1`
-> correctness fixes. React remains optional. The compatible repository toolkit
-> is `1.2.12` (`KIT_COMPAT_VERSION`). Publication remains gated; see
-> [`RELEASE.md`](RELEASE.md).
+> **Package status:** SDK `0.5.1` is prepared in this repository.
+> npm serves `0.5.0` as `latest` (published 2026-11-25; registry verified 2026-12-29).
+> `0.5.1` adds `clearDiagnostics()` recovery and diagnostics cancellation guards.
+> React remains optional. The compatible repository toolkit is `1.2.13` (`KIT_COMPAT_VERSION`).
+> Publication remains gated; see [`RELEASE.md`](RELEASE.md).
 > See [`MIGRATION.md`](MIGRATION.md) for host-owned worker integration and
 > [`RELEASE.md`](RELEASE.md) for the authorization-gated release runbook.
 
@@ -558,7 +556,7 @@ twelve locales as the classic toolkit runtime:
 ### Install and import
 
 ```bash
-npm install @youge/assistant-sdk@0.5.0   # exact-pin the prepared release
+npm install @youge/assistant-sdk@0.5.1   # exact-pin the prepared release
 ```
 
 ```js
@@ -1082,12 +1080,15 @@ document.querySelector('#install-app-btn')?.addEventListener('click', () => {
 - **Version sources are synchronized and machine-checked:** `package.json` ↔
   `SDK_VERSION` ↔ `KIT_COMPAT_VERSION` (the compatible You.Ge Assistant
   runtime line) ↔ the runtime version.
-- **Publishing is gated, never automatic.** `0.5.0` is prepared in this
-  repository; the registry reports `0.4.1` as `latest` (published 2026-11-23,
-  verified 2026-11-24). The manual release workflow remains authorization-gated —
+- **Publishing is gated, never automatic.** `0.5.1` is prepared in this
+  repository; the registry reports `0.5.0` as `latest` (published 2026-11-25,
+  verified 2026-12-29). The manual release workflow remains authorization-gated —
   no push, pull request or merge publishes anything, and the owner approves the
-  staged version on npmjs.com. Historical release decisions and the current
+  staged version. Historical release decisions and the current
   runbook are recorded in [`RELEASE.md`](RELEASE.md).
+- **`0.5.1` adds `clearDiagnostics()` recovery.** `AssistantInstance.clearDiagnostics()`
+  resets diagnostics state and dismisses failure notices, and cancellation guards
+  prevent stale runs from reporting errors.
 - **`0.5.0` adds the optional launcher renderer.** `createElectricBorder()` and
   `bindElectricBorder()` expose the licensed WebGL2 effect without requiring
   React; shared attention and appearance state remain the SDK's source of truth.
@@ -1099,7 +1100,7 @@ document.querySelector('#install-app-btn')?.addEventListener('click', () => {
   optional and defaulted (`enabled: true`, `presentation: 'manual'`,
   `locale: 'auto'`), a `0.3.0` `publishedConfig` still validates unchanged, and
   unknown or unsafe keys are dropped rather than accepted.
-  `KIT_COMPAT_VERSION` tracks the synchronized repository toolkit (`1.2.12`).
+  `KIT_COMPAT_VERSION` tracks the synchronized repository toolkit (`1.2.13`).
 - Replacing a vendored SDK copy (e.g. `staff.you.ge`): see
   [`MIGRATION.md`](MIGRATION.md).
 
