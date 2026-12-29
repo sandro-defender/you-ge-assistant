@@ -1039,6 +1039,24 @@ export function createAssistant(initialOptions, envOverrides) {
     return diagnosticsController.run(runOptions);
   }
 
+  function clearDiagnostics() {
+    if (destroyed) return snapshot;
+    diagnosticsController.clear();
+    conditions.dns = { status: 'idle', classification: 'unknown', message: '', checkedAt: null };
+    const pid = projectInfo().id;
+    delete noticeStore.dismissed[noticeKey(pid, 'dns:failure')];
+    delete noticeStore.acknowledged[noticeKey(pid, 'dns:failure')];
+    delete noticeStore.viewed[noticeKey(pid, 'dns:failure')];
+    delete noticeStore.completed[noticeKey(pid, 'dns:failure')];
+    delete noticeStore.dismissed[noticeKey(pid, 'network:unreachable')];
+    delete noticeStore.acknowledged[noticeKey(pid, 'network:unreachable')];
+    delete noticeStore.viewed[noticeKey(pid, 'network:unreachable')];
+    delete noticeStore.completed[noticeKey(pid, 'network:unreachable')];
+    saveNotices(pid);
+    emit();
+    return snapshot;
+  }
+
   function requestInstall(promptOptions) {
     if (destroyed) return Promise.resolve({ outcome: 'unsupported' });
     return requestPwaInstall({
@@ -1318,6 +1336,7 @@ export function createAssistant(initialOptions, envOverrides) {
     setDnsResult: setDnsResult,
     setUpdateAvailable: setUpdateAvailable,
     runDiagnostics: runDiagnostics,
+    clearDiagnostics: clearDiagnostics,
     runOfflineDiagnostics: runOfflineDiagnostics,
     runCacheDiagnostics: runCacheDiagnostics,
     // Read-only capability introspection, used by renderers and by the classic

@@ -374,6 +374,13 @@ export interface AssistantInstance {
   setDnsResult(result: Record<string, unknown>): AssistantState;
   setUpdateAvailable(available?: boolean): AssistantState;
   runDiagnostics(options?: DiagnosticsRunOptions): Promise<Record<string, unknown>>;
+  /**
+   * Aborts any in-flight diagnostics run, invalidates the active diagnostics
+   * generation to prevent stale results from publishing, and clears the DNS
+   * diagnostics verdict and related failure state while preserving unrelated
+   * network and assistant state.
+   */
+  clearDiagnostics(): AssistantState;
   runOfflineDiagnostics(): Promise<{ status: string; online?: boolean | null }>;
   runCacheDiagnostics(): Promise<Record<string, unknown>>;
   /**

@@ -223,13 +223,18 @@ export function createDiagnosticsIntegration(options) {
     const stillCurrent = function () { return runGeneration === generation; };
     // This run owns its controller, its abort listeners and this detach
     // function. Nothing else may retire them while this run is current.
-    const record = { controller: runController, detach: runDetach, generation: runGeneration };
+    const record = {
+      controller: runController,
+      detach: runDetach,
+      generation: runGeneration,
+      cancel: function () { cancelled = true; },
+    };
     currentRun = record;
     if (typeof opts.onStart === 'function') opts.onStart();
     const finished = Promise.resolve()
       .then(function () {
         // Cancelled before the runner started: skip the network work entirely.
-        if (cancelled) throw Object.assign(new Error(translate(currentLocale(), 'diagCancelled')), { kind: 'cancelled' });
+        if (cancelled || !stillCurrent()) throw Object.assign(new Error(translate(currentLocale(), 'diagCancelled')), { kind: 'cancelled' });
         // The capability may have been disabled between the API call and this
         // microtask (a synchronous `configure()` can do that): never start the
         // runner for a disabled capability.
@@ -248,7 +253,7 @@ export function createDiagnosticsIntegration(options) {
         }
         // Once the run was cancelled, a late resolution is discarded: a
         // cancellation must never turn into a reported result.
-        if (cancelled) {
+        if (cancelled || !stillCurrent()) {
           const stopped = cancelledDiagnosticsResult(translate(activeLocale, 'diagCancelled'), activeLocale);
           if (stillCurrent() && typeof opts.onResult === 'function') opts.onResult(stopped);
           return stopped;
@@ -267,7 +272,7 @@ export function createDiagnosticsIntegration(options) {
           return disabled;
         }
         // A run stopped by its own signal is a cancellation, never a failure.
-        if (cancelled || (error && error.kind === 'cancelled')) {
+        if (cancelled || !stillCurrent() || (error && error.kind === 'cancelled')) {
           const stopped = cancelledDiagnosticsResult(translate(activeLocale, 'diagCancelled'), activeLocale);
           if (stillCurrent() && typeof opts.onResult === 'function') opts.onResult(stopped);
           return stopped;
@@ -307,6 +312,7 @@ export function createDiagnosticsIntegration(options) {
     const run = currentRun;
     if (run) {
       currentRun = null;
+      if (typeof run.cancel === 'function') run.cancel();
       if (run.controller) {
         try { run.controller.abort(); } catch (error) { /* already settled */ }
       }
