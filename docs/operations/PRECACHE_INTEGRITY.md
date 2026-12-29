@@ -5,7 +5,7 @@ retained as a subpath-safe `importScripts` compatibility shim — see
 [`../reference/COMPATIBILITY_CONTRACTS.md`](../reference/COMPATIBILITY_CONTRACTS.md)) caches the app shell,
 which precache assets are required and which are optional, how installed apps
 receive new code, what the `precache-integrity` gate enforces, and how kit
-`1.2.11` refreshes the precache generation safely.
+`1.2.12` refreshes the precache generation safely.
 
 Everything below was verified with deterministic Node tests against the real
 worker source. **No real-browser or live-deployment verification was performed.**
@@ -17,7 +17,7 @@ worker source. **No real-browser or live-deployment verification was performed.*
 | SDK sources → `assistant-state.js` | `npm run sync:sdk` (`scripts/sync-sdk-browser.mjs`) | The only generated precached file. `--check` (part of `npm run check`) fails when it is out of date. |
 | Precache manifest | `PRECACHE_ASSETS` in `you-ge-sw.js` | 14 scope-relative files, each declared `required: true` or `required: false` (§3). There is no separate manifest file: the worker is the single source, and the gate reads it by running the install handler. |
 | Never cached by the worker | `pwa.js`, `you-ge-sw.js`, `progressier.js` | Always fetched from the network (`fetch` handler returns early). |
-| Kit version | `VERSION` in `you-ge-sw.js`, `PWA.version` in `pwa.js`, `version` in root `package.json`, `KIT_COMPAT_VERSION` in `packages/assistant-sdk/src/core/constants.js` (mirrored into generated `assistant-state.js`) | All `1.2.11`. The gate requires the four source declarations to agree and verifies that `progressier.js` delegates to `you-ge-sw.js`; `validate-package.mjs` also ties `KIT_COMPAT_VERSION` to `package.json`, and the sync check ties the generated bundle to the SDK source. SDK package `0.5.0` is a separate release line; because the generated bundle mirrors its version, the SDK version change also regenerates `assistant-state.js` and accompanies the synchronized kit bump. |
+| Kit version | `VERSION` in `you-ge-sw.js`, `PWA.version` in `pwa.js`, `version` in root `package.json`, `KIT_COMPAT_VERSION` in `packages/assistant-sdk/src/core/constants.js` (mirrored into generated `assistant-state.js`) | All `1.2.12`. The gate requires the four source declarations to agree and verifies that `progressier.js` delegates to `you-ge-sw.js`; `validate-package.mjs` also ties `KIT_COMPAT_VERSION` to `package.json`, and the sync check ties the generated bundle to the SDK source. SDK package `0.5.0` is a separate release line; because the generated bundle mirrors its version, the SDK version change also regenerates `assistant-state.js` and accompanies the synchronized kit bump. |
 | Cache names | `you-ge-assistant:<host>:<scope>:static:v<VERSION>` and `…:pages:v<VERSION>` | Host- and scope-isolated. The **kit version is the only cache-invalidation key.** |
 | Deployment | `.github/workflows/pages.yml` | Every push to `main` publishes the runtime to GitHub Pages. |
 
@@ -584,3 +584,13 @@ the browser state bundle for `SDK_VERSION = 0.5.0`. This preparation does not
 stage, publish, tag, merge or deploy. The registry was checked on 2026-11-24:
 `@youge/assistant-sdk@0.4.1` remains latest; `0.5.0` is not being published by
 this change.
+
+## 18. Kit `1.2.12` — Assistant state bundle synchronization
+
+Authorized by the owner on 2026-12-29 (`1.2.11 → 1.2.12`), kit only: `@youge/assistant-sdk`
+remains `0.5.0` (npm publication remains separately gated).
+
+- PR #58 introduced `clearDiagnostics()` and run cancellation guards in `packages/assistant-sdk/src/`. Synchronizing the classic browser script `assistant-state.js` via `npm run sync:sdk` updated a precached asset.
+- The synchronized kit declarations moved together from `1.2.11` to `1.2.12`: `VERSION` in `src/runtime/you-ge-sw.js`, `PWA.version` in `src/runtime/pwa.js`, root `package.json` `version`, and SDK `KIT_COMPAT_VERSION` in `packages/assistant-sdk/src/core/constants.js`.
+- `npm run sync:sdk` regenerated the browser bundle so its mirrored constant reads `1.2.12`. New cache generation: `…:static:v1.2.12` and `…:pages:v1.2.12`; `1.2.11` caches retire on activation.
+- Pinned current-version expectations move to `1.2.12` across tests and operational documentation.

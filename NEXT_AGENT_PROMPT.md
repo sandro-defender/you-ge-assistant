@@ -1,3 +1,9 @@
+# Next Agent Prompt — PR #59 CI verification and review
+
+Continue on fixed branch `arena/935f4592-you-ge-assistant`. PR #59 is open against `main` and must remain unmerged. The synchronized kit-version bump from 1.2.11 to 1.2.12 has been implemented across the four canonical declaration locations, pinned tests, documentation, and `assistant-state.js`. All local verifications (`npm run check`, `node scripts/check.mjs`, `npm run test:sdk`, `validate-package.mjs`, `npm run build`) pass cleanly. Confirm GitHub Actions CI passes on the exact commit pushed. Do not merge PR #59, do not bump SDK npm version, do not publish or tag.
+
+---
+
 # Next Agent Prompt — review the unified hub PR
 
 Read `AGENTS.md`, the top section of `AGENT_HANDOFF.md`,

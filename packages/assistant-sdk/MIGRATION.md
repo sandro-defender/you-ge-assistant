@@ -36,7 +36,7 @@
 > or `0.1.1` pin keeps working unchanged.
 
 Compatibility references: **SDK `0.1.0`** (public API per [`README.md`](README.md)),
-**kit compatibility `1.2.11`** (`KIT_COMPAT_VERSION` in the prepared repository; the published `0.4.1` artifact predates this kit update), **config schema `1`**.
+**kit compatibility `1.2.12`** (`KIT_COMPAT_VERSION` in the prepared repository; the published `0.4.1` artifact predates this kit update), **config schema `1`**.
 
 ---
 
