@@ -50,7 +50,7 @@ test('the 0.4.0 export map publishes the localization and installation entries w
   }
   assert.equal(pkg.version, '0.5.0');
   assert.equal(root.SDK_VERSION, '0.5.0');
-  assert.equal(root.KIT_COMPAT_VERSION, '1.2.11');
+  assert.equal(root.KIT_COMPAT_VERSION, '1.2.12');
   assert.deepEqual(Object.keys(pkg.dependencies || {}), [], 'the SDK keeps zero runtime dependencies');
 });
 

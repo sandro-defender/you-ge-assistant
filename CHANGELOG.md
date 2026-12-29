@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.12 (kit) — 2026-12-29 · Assistant state bundle synchronization
+
+The SDK package remains `0.5.0`; only the You.Ge Assistant kit moves from
+`1.2.11` to `1.2.12`. Synchronizing `assistant-state.js` with the PR #58
+`clearDiagnostics()` recovery implementation changes a precached asset; the
+synchronized runtime bump ensures installed apps use the updated bundle. New
+worker cache generation: `…:static:v1.2.12` and `…:pages:v1.2.12`; `1.2.11`
+caches retire on activation.
+
 ## 0.5.0 (SDK) / 1.2.11 (kit) — 2026-11-24 · production ElectricBorder renderer
 
 The SDK adds `createElectricBorder()` and `bindElectricBorder()` from the root

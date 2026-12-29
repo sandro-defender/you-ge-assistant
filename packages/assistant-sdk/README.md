@@ -10,7 +10,7 @@ plus an optional launcher renderer that does not require React.
 > registry verified 2026-11-24). `0.5.0` adds the dependency-free ElectricBorder WebGL2
 > launcher renderer and state-binding helper, alongside the additive `0.4.1`
 > correctness fixes. React remains optional. The compatible repository toolkit
-> is `1.2.11` (`KIT_COMPAT_VERSION`). Publication remains gated; see
+> is `1.2.12` (`KIT_COMPAT_VERSION`). Publication remains gated; see
 > [`RELEASE.md`](RELEASE.md).
 > See [`MIGRATION.md`](MIGRATION.md) for host-owned worker integration and
 > [`RELEASE.md`](RELEASE.md) for the authorization-gated release runbook.
@@ -1099,7 +1099,7 @@ document.querySelector('#install-app-btn')?.addEventListener('click', () => {
   optional and defaulted (`enabled: true`, `presentation: 'manual'`,
   `locale: 'auto'`), a `0.3.0` `publishedConfig` still validates unchanged, and
   unknown or unsafe keys are dropped rather than accepted.
-  `KIT_COMPAT_VERSION` tracks the synchronized repository toolkit (`1.2.11`).
+  `KIT_COMPAT_VERSION` tracks the synchronized repository toolkit (`1.2.12`).
 - Replacing a vendored SDK copy (e.g. `staff.you.ge`): see
   [`MIGRATION.md`](MIGRATION.md).
 

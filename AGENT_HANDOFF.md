@@ -1,3 +1,46 @@
+# Agent Handoff — kit-version bump 1.2.11 to 1.2.12 (PR #59)
+
+**Date:** 2026-12-29
+**Branch:** `arena/935f4592-you-ge-assistant` (active), PR #59 open against `main`.
+**PR:** [PR #59](https://github.com/sandro-defender/you-ge-assistant/pull/59) — open against `main`, intentionally unmerged.
+**Versions:** SDK `0.5.0` (npm publication unchanged and separately gated), kit `1.2.12` (synchronized).
+
+## Completed
+
+- Synchronized kit-version bump from `1.2.11` to `1.2.12` authorized by owner on 2026-12-29.
+- Updated all four version locations:
+  1. `src/runtime/you-ge-sw.js` — `VERSION = '1.2.12'`
+  2. `src/runtime/pwa.js` — `PWA.version = '1.2.12'`
+  3. Root `package.json` — `"version": "1.2.12"`
+  4. `packages/assistant-sdk/src/core/constants.js` — `KIT_COMPAT_VERSION = '1.2.12'`
+- Regenerated browser bundle `src/assistant/assistant-state.js` via `npm run sync:sdk`.
+- Updated pinned tests:
+  - `tests/identity-migration.test.mjs`
+  - `tests/example-theme.test.mjs`
+  - `tests/install-experience.test.mjs`
+  - `packages/assistant-sdk/tests/sdk-core.test.mjs`
+  - `packages/assistant-sdk/tests/sdk-public-api.test.mjs`
+- Updated documentation:
+  - `docs/operations/PRECACHE_INTEGRITY.md` (updated current version and added Section 18 for kit 1.2.12)
+  - `AGENTS.md` (updated current runtime version)
+  - `CHANGELOG.md` (added kit 1.2.12 entry)
+  - `packages/assistant-sdk/README.md`
+  - `packages/assistant-sdk/MIGRATION.md`
+  - `packages/assistant-sdk/RELEASE.md`
+  - `docs/guides/MULTI_DOMAIN.md`
+  - `examples/landing/index.html`
+- Rebuilt distribution files via `npm run build`.
+
+## Verification
+
+- `node scripts/check.mjs`: all static checks and precache integrity gate passed (`1 of 14 precached assets changed (assistant-state.js); kit version 1.2.11 → 1.2.12 synchronized`).
+- `node packages/assistant-sdk/scripts/validate-package.mjs`: all package validation checks and release gates passed.
+- `npm run check`: all static checks, package validation, and 678 tests passed.
+- `npm run test:sdk`: all 175 SDK tests passed.
+- Examples built cleanly (`examples/example`, `examples/sdk-demo`, `examples/config-playground`).
+
+---
+
 # Agent Handoff — unified hub and Configuration Playground
 
 **Date:** 2026-11-19

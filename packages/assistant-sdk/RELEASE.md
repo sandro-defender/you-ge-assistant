@@ -1,6 +1,6 @@
 # `@youge/assistant-sdk` — Release Preparation & Publishing Decision
 
-> **Repository preparation (2026-11-24):** SDK `0.5.0`, kit `1.2.11`; both
+> **Repository preparation (2026-11-24):** SDK `0.5.0`, kit `1.2.12`; both
 > versions are synchronized and validation is green. No stage, publish, tag or
 > release has been performed for this preparation.
 >
@@ -45,7 +45,7 @@ Related documents: [`README.md`](README.md) (public API and consumption) ·
 | Runtime dependencies | **Zero** | `react >= 18` is an optional peer only (for `./react`) |
 | License | MIT ([`LICENSE`](LICENSE)) + upstream ElectricBorder notice ([`LICENSE-ElectricBorder.txt`](LICENSE-ElectricBorder.txt)) | The renderer's source license/attribution is also included in the classic distribution |
 | Packed size | 32 files, 140.6 kB tarball / 526.8 kB unpacked | `npm pack --dry-run` for `0.5.0` (2026-11-24); includes the launcher renderer and its required upstream notice |
-| Kit compatibility | `KIT_COMPAT_VERSION = 1.2.11` in the repository source | Matches `pwa.js`, `you-ge-sw.js`, root `package.json` and the generated classic state bundle |
+| Kit compatibility | `KIT_COMPAT_VERSION = 1.2.12` in the repository source | Matches `pwa.js`, `you-ge-sw.js`, root `package.json` and the generated classic state bundle |
 | Config schema | `SCHEMA_VERSION = 1` | Data-only `publishedConfig` pipeline, LKG fallback |
 | **Publishing auth** | **npm Trusted Publishing (OIDC) everywhere: the `stage` and `publish` jobs both carry `id-token: write`; no npm token reference exists anywhere in the workflows. First publication (0.1.0, 2026-11-06) used the temporary `NPM_STAGE_TOKEN` bootstrap — created, used and revoked** | Verify, stage and publish use no npm token at all; the bootstrap token was a temporary credential, not the future publishing method — [§4](#4-release-runbook-when-a-release-is-approved), [§6](#6-npm-trusted-publishing-oidc), [§6.4](#64-the-first-publish-of-a-new-package-cannot-use-oidc-important) |
 

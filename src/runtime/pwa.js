@@ -4700,7 +4700,7 @@
   var PWA = {
     __pwaKit: true,
     __youGePwaKit: true,
-    version: '1.2.11',
+    version: '1.2.12',
     config: config,
 
     // install
