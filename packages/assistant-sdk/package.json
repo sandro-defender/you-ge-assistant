@@ -1,6 +1,6 @@
 {
   "name": "@youge/assistant-sdk",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Framework-independent SDK for You.Ge Assistant: validated project configuration, domain resolution, centralized assistant state, diagnostics, PWA integration and an optional ElectricBorder launcher renderer.",
   "license": "MIT",
   "type": "module",

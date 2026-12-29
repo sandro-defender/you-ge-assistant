@@ -1,12 +1,10 @@
-> **0.5.0 prepared (not yet published; registry serves `0.4.1`):** additive over
-> `0.4.1` — no migration step is required. It carries the Phase 1 correctness
-> fixes (immutable state snapshots, destroyed-instance React guard,
-> `schema_version_missing` warning, `ge` → `ka` locale alias) and adds the
-> optional framework-independent ElectricBorder renderer and SDK-state binding.
+> **0.5.1 prepared (registry serves `0.5.0`):** additive over
+> `0.5.0` — no migration step is required. It carries the Phase 1 correctness
+> fixes, optional framework-independent ElectricBorder renderer, and adds
+> `AssistantInstance.clearDiagnostics()` recovery and diagnostics cancellation guards.
 > React remains optional; imports, worker ownership, configuration precedence,
 > action shapes and `SCHEMA_VERSION = 1` remain compatible. Code written against
-> `0.3.0`, `0.4.0` or `0.4.1` keeps working. The `./i18n` subpath and
-> installation state/dialog helpers first shipped as prepared `0.4.0`.
+> earlier versions keeps working. The compatible toolkit version is `1.2.13`.
 >
 > **0.3.0 published (registry verified 2026-11-15):** host-owned workers are never registered or
 > replaced by the toolkit. Deployments relying on automatic registration must
@@ -36,7 +34,7 @@
 > or `0.1.1` pin keeps working unchanged.
 
 Compatibility references: **SDK `0.1.0`** (public API per [`README.md`](README.md)),
-**kit compatibility `1.2.12`** (`KIT_COMPAT_VERSION` in the prepared repository; the published `0.4.1` artifact predates this kit update), **config schema `1`**.
+**kit compatibility `1.2.13`** (`KIT_COMPAT_VERSION` in the prepared repository; earlier published artifacts predate this kit update), **config schema `1`**.
 
 ---
 

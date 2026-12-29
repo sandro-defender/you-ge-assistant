@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.1 (SDK) / 1.2.13 (kit) — 2026-12-29 · diagnostics recovery & state synchronization
+
+The SDK advances to `0.5.1`, exposing `AssistantInstance.clearDiagnostics()` to reset
+diagnostics state, dismiss active DNS/network failure notices, and allow clean recovery
+after network/DNS issues. Diagnostics cancellation guards have been strengthened so cancelled
+or superseded runs never settle into reported failures. The synchronized You.Ge Assistant kit
+moves from `1.2.12` to `1.2.13` with refreshed worker cache generation `…:static:v1.2.13` and
+`…:pages:v1.2.13`.
+
 ## 1.2.12 (kit) — 2026-12-29 · Assistant state bundle synchronization
 
 The SDK package remains `0.5.0`; only the You.Ge Assistant kit moves from
